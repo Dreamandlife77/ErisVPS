@@ -14,7 +14,7 @@ import {
   LogOut,
 } from "lucide-react";
 
-
+import Topbar from "./topbar";
 const Account = () => {
   const navigate = useNavigate();
 
@@ -26,13 +26,13 @@ const Account = () => {
   const [showApiModal, setShowApiModal] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#0b0f19] flex">
+    <div className="min-h-screen bg-[#091637] flex">
 
       {/* SIDEBAR */}
             <div
               className={`${
                 sidebarOpen ? "w-64" : "w-0"
-              } bg-[#0d1321] border-r border-gray-800 transition-all duration-300 overflow-hidden`}
+              } bg-[#0a0f45] border-r border-gray-800 transition-all duration-300 overflow-hidden`}
             >
               <div className="p-5">
       
@@ -137,13 +137,19 @@ const Account = () => {
       <div className="flex-1">
 
         {/* TOP BAR */}
-        <div className="flex items-center justify-between p-4 border-b border-gray-800 text-white">
+        {/* <div className="flex items-center justify-between p-4 border-b border-gray-800 text-white">
           <button onClick={() => setSidebarOpen(!sidebarOpen)}>
             <Menu />
           </button>
 
           <div className="text-gray-400">0.00 wPLN</div>
-        </div>
+        </div> */}
+
+        <Topbar
+          sidebarOpen={sidebarOpen}
+          setSidebarOpen={setSidebarOpen}
+          balance="0.00 wPLN"
+        />
 
         <div className="p-6">
 
@@ -182,34 +188,34 @@ const Account = () => {
           </div>
 
           {/* TAB CONTENT */}
-          <div className="bg-[#111827] p-6 rounded-xl border border-gray-800 text-white">
+          <div className="bg-[#0a0f45] p-6 rounded-xl border border-gray-800 text-white">
 
             {/* ACCOUNT TAB */}
             {activeTab === "account" && (
             <>
               {/* Account Info */}
-              <div className="bg-[#111827] border border-gray-800 rounded-xl p-6 mb-6">
+              <div className="bg-[#0a0f45] border border-gray-800 rounded-xl p-6 mb-6">
                 <h3 className="text-lg font-semibold mb-4">
                   Account Information
                 </h3>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="bg-[#0B0F19] p-4 rounded-lg border border-gray-800">
+                  <div className="bg-[#091637] p-4 rounded-lg border border-gray-800">
                     <p className="text-gray-400 text-sm">ID</p>
                     <p>4dzKdrGnuagh</p>
                   </div>
 
-                  <div className="bg-[#0B0F19] p-4 rounded-lg border border-gray-800">
+                  <div className="bg-[#091637] p-4 rounded-lg border border-gray-800">
                     <p className="text-gray-400 text-sm">E-mail</p>
                     <p>jamescole0129@gmail.com</p>
                   </div>
 
-                  <div className="bg-[#0B0F19] p-4 rounded-lg border border-gray-800">
+                  <div className="bg-[#091637] p-4 rounded-lg border border-gray-800">
                     <p className="text-gray-400 text-sm">Registration</p>
                     <p>09/03/2026 18:40</p>
                   </div>
 
-                  <div className="bg-[#0B0F19] p-4 rounded-lg border border-gray-800">
+                  <div className="bg-[#091637] p-4 rounded-lg border border-gray-800">
                     <p className="text-gray-400 text-sm">Last login</p>
                     <p>24/03/2026 10:28</p>
                   </div>
@@ -227,7 +233,7 @@ const Account = () => {
               </div>
 
               {/* Personal Data */}
-              <div className="bg-[#111827] border border-gray-800 rounded-xl p-6">
+              <div className="bg-[#0a0f45] border border-gray-800 rounded-xl p-6">
                 <h3 className="text-lg font-semibold mb-4">
                   Personal data
                 </h3>
@@ -238,13 +244,13 @@ const Account = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <input
-                    className="bg-[#0B0F19] border border-gray-700 p-3 rounded-lg"
+                    className="bg-[#091637] border border-gray-700 p-3 rounded-lg"
                     placeholder="First name"
                     defaultValue="James"
                   />
 
                   <input
-                    className="bg-[#0B0F19] border border-gray-700 p-3 rounded-lg"
+                    className="bg-[#091637] border border-gray-700 p-3 rounded-lg"
                     placeholder="Last name"
                     defaultValue="Cole"
                   />
@@ -284,7 +290,7 @@ const Account = () => {
               <>
                 <h2 className="text-xl mb-3">API key</h2>
 
-                <div className="bg-[#0b1220] p-3 rounded-md border border-gray-700 mb-4">
+                <div className="bg-[#091637] p-3 rounded-md border border-gray-700 mb-4">
                   No API key
                 </div>
 
@@ -302,7 +308,7 @@ const Account = () => {
 
        {showTOTPModal && (
               <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
-                <div className="bg-[#111827] p-6 rounded-xl w-[400px] text-center relative border border-gray-700">
+                <div className="bg-[#0a0f45] p-6 rounded-xl w-[400px] text-center relative border border-gray-700">
       
                   <button
                     onClick={() => setShowTOTPModal(false)}
@@ -330,7 +336,7 @@ const Account = () => {
                   </p>
       
                   <input
-                    className="w-full p-2 bg-[#0b1220] border border-gray-700 rounded-md text-white text-center mb-4"
+                    className="w-full p-2 bg-[#091637] border border-gray-700 rounded-md text-white text-center mb-4"
                     placeholder="Enter code"
                   />
       
@@ -346,7 +352,7 @@ const Account = () => {
       
             {showApiModal && (
               <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
-                <div className="bg-[#111827] p-6 rounded-xl w-[400px] text-white border border-gray-700">
+                <div className="bg-[#0a0f45] p-6 rounded-xl w-[400px] text-white border border-gray-700">
       
                   <h2 className="text-lg font-semibold mb-3">
                     Are you sure?

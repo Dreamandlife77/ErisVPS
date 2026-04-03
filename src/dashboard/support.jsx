@@ -20,13 +20,13 @@ const Support = () => {
  
 
   return (
-    <div className="min-h-screen bg-[#0b0f19] flex">
+    <div className="min-h-screen bg-[#091637] flex">
 
       {/* SIDEBAR */}
             <div
               className={`${
                 sidebarOpen ? "w-64" : "w-0"
-              } bg-[#0d1321] border-r border-gray-800 transition-all duration-300 overflow-hidden`}
+              } bg-[#0a0f45] border-r border-gray-800 transition-all duration-300 overflow-hidden`}
             >
               <div className="p-5">
       
@@ -157,7 +157,7 @@ const Support = () => {
           </div>
 
           <div className="border border-gray-800 rounded-xl overflow-hidden">
-            <div className="grid grid-cols-3 bg-[#0b1220] text-gray-400 text-sm p-4 border-b border-gray-800">
+            <div className="grid grid-cols-3 bg-[#0a0f45] text-gray-400 text-sm p-4 border-b border-gray-800">
               <div>Subject of the report</div>
               <div>Last update</div>
               <div>Status</div>
@@ -173,7 +173,7 @@ const Support = () => {
       {/* MODAL */}
       {showModal && (
         <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
-          <div className="bg-[#111827] p-6 rounded-xl w-[500px] border border-gray-700 relative">
+          <div className="bg-[#0a0f45] p-6 rounded-xl w-[500px] border border-gray-700 relative">
 
             <button
               onClick={() => setShowModal(false)}

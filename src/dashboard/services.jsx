@@ -17,13 +17,13 @@ const Services = () => {
   const [activeMenu, setActiveMenu] = useState("services");
 
   return (
-    <div className="min-h-screen bg-[#0b0f19] flex">
+    <div className="min-h-screen bg-[#091637] flex">
       
       {/* SIDEBAR (UNCHANGED) */}
       <div
         className={`${
           sidebarOpen ? "w-64" : "w-0"
-        } bg-[#0d1321] border-r border-gray-800 transition-all duration-300 overflow-hidden`}
+        } bg-[#0a0f45] border-r border-gray-800 transition-all duration-300 overflow-hidden`}
       >
         <div className="p-5">
 
@@ -134,7 +134,7 @@ const Services = () => {
         <div className="flex flex-col items-center justify-center h-[80vh] text-center text-white">
 
           {/* IMAGE / ILLUSTRATION */}
-          <div className="bg-[#111827] p-6 rounded-xl border border-gray-800 mb-6">
+          <div className="bg-[#0a0f45] p-6 rounded-xl border border-gray-800 mb-6">
             <div className="grid grid-cols-3 gap-3">
               <div className="w-12 h-12 border border-dashed border-gray-600 rounded-md"></div>
               <div className="w-12 h-12 border border-dashed border-gray-600 rounded-md"></div>

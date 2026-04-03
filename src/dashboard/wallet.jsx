@@ -19,13 +19,13 @@ const WalletConnect = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   return (
-    <div className="min-h-screen bg-[#0b0f19] flex">
+    <div className="min-h-screen bg-[#091637] flex">
 
       {/* SIDEBAR */}
       <div
         className={`${
           sidebarOpen ? "w-64" : "w-0"
-        } bg-[#0d1321] border-r border-gray-800 transition-all duration-300 overflow-hidden`}
+        } bg-[#0a0f45] border-r border-gray-800 transition-all duration-300 overflow-hidden`}
       >
         <div className="p-5">
 
@@ -141,7 +141,7 @@ const WalletConnect = () => {
         <div className="p-6 space-y-6">
 
           {/* BALANCE */}
-          <div className="bg-gradient-to-r from-[#0f172a] to-[#1e1b4b] p-6 rounded-xl border border-gray-800">
+          <div className="bg-gradient-to-r from-[#0a0f45] to-[#1e1b4b] p-6 rounded-xl border border-gray-800">
             <p className="text-gray-400 text-sm">Current balance</p>
             <h2 className="text-3xl font-bold">
               0.00 <span className="text-lg">PLN</span>
@@ -152,13 +152,13 @@ const WalletConnect = () => {
           <div className="grid md:grid-cols-2 gap-6">
 
             {/* TOP UP */}
-            <div className="bg-[#111827] p-6 rounded-xl border border-gray-800">
+            <div className="bg-[#0a0f45] p-6 rounded-xl border border-gray-800">
               <h3 className="text-lg font-semibold mb-2">
                 Top up your wallet
               </h3>
 
               <input
-                className="w-full bg-[#0b1220] border border-gray-700 p-3 rounded-md mb-4"
+                className="w-full bg-[#091637] border border-gray-700 p-3 rounded-md mb-4"
                 placeholder="Top-up amount"
               />
 
@@ -173,13 +173,13 @@ const WalletConnect = () => {
             </div>
 
             {/* PARTNER */}
-            <div className="bg-[#111827] p-6 rounded-xl border border-gray-800">
+            <div className="bg-[#091637] p-6 rounded-xl border border-gray-800">
               <h3 className="text-lg font-semibold mb-2">
                 Your partner code
               </h3>
 
               <input
-                className="w-full bg-[#0b1220] border border-gray-700 p-3 rounded-md mb-4"
+                className="w-full bg-[#091637] border border-gray-700 p-3 rounded-md mb-4"
                 placeholder="Partner code"
               />
 
@@ -193,7 +193,7 @@ const WalletConnect = () => {
             </div>
 
             {/* HISTORY */}
-            <div className="bg-[#111827] p-6 rounded-xl border border-gray-800">
+            <div className="bg-[#0a0f45] p-6 rounded-xl border border-gray-800">
               <h3 className="text-lg font-semibold mb-4">
                 Payment history
               </h3>
@@ -204,23 +204,23 @@ const WalletConnect = () => {
             </div>
 
             {/* SETTINGS */}
-            <div className="bg-[#111827] p-6 rounded-xl border border-gray-800">
+            <div className="bg-[#091637] p-6 rounded-xl border border-gray-800">
               <h3 className="text-lg font-semibold mb-4">
                 Payment Widget Settings
               </h3>
 
               <input
-                className="w-full bg-[#0b1220] border border-gray-700 p-3 rounded-md mb-3"
+                className="w-full bg-[#091637] border border-gray-700 p-3 rounded-md mb-3"
                 placeholder="Widget link"
               />
 
               <input
-                className="w-full bg-[#0b1220] border border-gray-700 p-3 rounded-md mb-3"
+                className="w-full bg-[#091637] border border-gray-700 p-3 rounded-md mb-3"
                 placeholder="Display name"
               />
 
               <textarea
-                className="w-full bg-[#0b1220] border border-gray-700 p-3 rounded-md mb-4"
+                className="w-full bg-[#091637] border border-gray-700 p-3 rounded-md mb-4"
                 placeholder="Page description"
               />
 

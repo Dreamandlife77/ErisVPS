@@ -41,13 +41,13 @@ const Store = () => {
   const [category, setCategory] = useState("minecraft");
 
   return (
-    <div className="min-h-screen bg-[#0b0f19] flex">
+    <div className="min-h-screen bg-[#091637] flex">
 
       {/* SIDEBAR */}
             <div
               className={`${
                 sidebarOpen ? "w-64" : "w-0"
-              } bg-[#0d1321] border-r border-gray-800 transition-all duration-300 overflow-hidden`}
+              } bg-[#0a0f45] border-r border-gray-800 transition-all duration-300 overflow-hidden`}
             >
               <div className="p-5">
       
@@ -166,7 +166,7 @@ const Store = () => {
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="w-full mb-6 bg-[#0d1321] border border-gray-800 p-3 rounded-lg"
+            className="w-full mb-6 bg-[#0a0f45] border border-gray-800 p-3 rounded-lg"
           >
             {categoryOptions.map((c) => (
               <option key={c.value} value={c.value}>
@@ -178,7 +178,7 @@ const Store = () => {
           {/* CARDS */}
           <div className="grid md:grid-cols-3 gap-6">
             {storeData[category].map((plan, i) => (
-              <div key={i} className="bg-[#0d1321] p-6 rounded-xl border border-gray-800">
+              <div key={i} className="bg-[#0a0f45] p-6 rounded-xl border border-gray-800">
 
                 <div className="flex items-center gap-2 mb-3">
                   <Boxes className="text-blue-500" />

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { navItems } from "../constants/constants";
@@ -11,14 +11,27 @@ import {
 import { useAuthStore } from "../store/authStore";
 import erisLogo from "../assets/erisLogo.png";
 
+// ✅ FLAG IMPORTS
+import enFlag from "../assets/flags/en.png";
+import plFlag from "../assets/flags/pl.png";
+
 const Navbar = () => {
-  const navigate = useNavigate(); // ✅ ADD
+  const navigate = useNavigate();
 
   const [isAdmin, setIsAdmin] = useState(false);
-  const { isAuthenticated, user, checkActiveSubscription, haveSubscription } =
-    useAuthStore();
+  const { isAuthenticated, user, checkActiveSubscription } = useAuthStore();
 
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+
+  // ✅ LANGUAGE STATE
+  const [language, setLanguage] = useState("en");
+  const [langOpen, setLangOpen] = useState(false);
+  const dropdownRef = useRef();
+
+  const languages = {
+    en: { label: "English", flag: enFlag },
+    pl: { label: "Polski", flag: plFlag },
+  };
 
   const toggleNavBar = () => {
     setMobileDrawerOpen(!mobileDrawerOpen);
@@ -29,6 +42,17 @@ const Navbar = () => {
       checkActiveSubscription(user._id);
     }
   }, [isAuthenticated]);
+
+  // ✅ CLOSE DROPDOWN ON OUTSIDE CLICK
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (!dropdownRef.current?.contains(e.target)) {
+        setLangOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   return (
     <nav className="sticky top-0 z-50 py-3 backdrop-blur-lg bg-[#231647] border-b border-neutral-700/80">
@@ -64,80 +88,64 @@ const Navbar = () => {
             ))}
           </ul>
 
-          {/* AUTH SECTION */}
-          {isAuthenticated ? (
-            <div className="flex space-x-6">
-              <Popover>
-                <PopoverButton className="py-2 px-3 border rounded-md text-sm font-semibold text-white">
-                  {user.name} ⌄
-                </PopoverButton>
+          {/* RIGHT SIDE */}
+          <div className="flex items-center gap-3 relative">
 
-                <Transition
-                  enter="transition ease-out duration-200"
-                  enterFrom="opacity-0 translate-y-1"
-                  enterTo="opacity-100 translate-y-5"
-                  leave="transition ease-in duration-150"
-                  leaveFrom="opacity-100 translate-y-5"
-                  leaveTo="opacity-0 translate-y-1"
-                >
-                  <PopoverPanel className="divide-y divide-white rounded-xl bg-neutral-900 text-sm">
-                    <div className="p-5">
+            {/* 🌍 LANGUAGE DROPDOWN */}
+            <div className="relative" ref={dropdownRef}>
+              <button
+                onClick={() => setLangOpen(!langOpen)}
+                className="flex items-center gap-2 py-2 px-3 rounded-md border border-neutral-600 cursor-pointer hover:bg-white/10"
+              >
+                <img
+                  src={languages[language].flag}
+                  alt="flag"
+                  className="w-5 h-5 rounded-sm"
+                />
+                <span className="hidden sm:inline">
+                  {languages[language].label}
+                </span>
+              </button>
 
-                      <button
-                        onClick={() => navigate("/profile")}
-                        className="block w-full text-left rounded-lg py-2 px-3 hover:bg-white/5"
-                      >
-                        <p className="font-semibold text-white">Profile</p>
-                        <p className="text-white/50 text-xs">
-                          See your profile and settings.
-                        </p>
-                      </button>
-
-                      <button
-                        onClick={() => navigate("/cart")}
-                        className="block w-full text-left rounded-lg py-2 px-3 hover:bg-white/5"
-                      >
-                        <p className="font-semibold text-white">Cart</p>
-                        <p className="text-white/50 text-xs">
-                          See your shopping cart.
-                        </p>
-                      </button>
-
-                      {haveSubscription && (
-                        <button
-                          onClick={() => navigate("/clientArea")}
-                          className="block w-full text-left rounded-lg py-2 px-3 hover:bg-white/5"
-                        >
-                          <p className="font-semibold text-white">
-                            Client Dashboard
-                          </p>
-                          <p className="text-white/50 text-xs">
-                            Manage your subscription.
-                          </p>
-                        </button>
-                      )}
+              {langOpen && (
+                <div className="absolute right-0 mt-2 w-40 bg-neutral-900 border border-neutral-700 rounded-md shadow-lg z-50">
+                  {Object.entries(languages).map(([key, lang]) => (
+                    <div
+                      key={key}
+                      onClick={() => {
+                        setLanguage(key);
+                        setLangOpen(false);
+                      }}
+                      className="flex items-center gap-2 px-3 py-2 cursor-pointer hover:bg-white/10"
+                    >
+                      <img
+                        src={lang.flag}
+                        alt=""
+                        className="w-5 h-5 rounded-sm"
+                      />
+                      <span>{lang.label}</span>
                     </div>
-                  </PopoverPanel>
-                </Transition>
-              </Popover>
+                  ))}
+                </div>
+              )}
             </div>
-          ) : (
-            <div>
-              <button
-                onClick={() => navigate("/login")}
-                className="bg-gradient-to-r from-orange-500 to-orange-800 py-2 px-3 mx-3 rounded-md"
-              >
-                Login
-              </button>
 
-              <button
-                onClick={() => navigate("/register")}
-                className="py-2 px-3 rounded-md border"
-              >
-                Register
-              </button>
-            </div>
-          )}
+            {/* LOGIN */}
+            <button
+              onClick={() => navigate("/login")}
+              className="bg-gradient-to-r from-orange-500 to-orange-800 py-2 px-3 rounded-md"
+            >
+              Login
+            </button>
+
+            {/* REGISTER */}
+            <button
+              onClick={() => navigate("/register")}
+              className="py-2 px-3 rounded-md border"
+            >
+              Register
+            </button>
+          </div>
 
           {/* MOBILE MENU BUTTON */}
           <div className="lg:hidden md:flex flex-col justify-end">
