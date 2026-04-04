@@ -10,6 +10,7 @@ import {
   Menu,
   LogOut,
 } from "lucide-react";
+import Topbar from "./topbar";
 
 const Services = () => {
   const navigate = useNavigate();
@@ -122,13 +123,11 @@ const Services = () => {
       <div className="flex-1">
 
         {/* TOPBAR (UNCHANGED) */}
-        <div className="flex items-center justify-between p-4 border-b border-gray-800 text-white">
-          <button onClick={() => setSidebarOpen(!sidebarOpen)}>
-            <Menu />
-          </button>
-
-          <div className="text-gray-400">0.00 wPLN</div>
-        </div>
+        <Topbar
+            sidebarOpen={sidebarOpen}
+            setSidebarOpen={setSidebarOpen}
+            balance="0.00 wPLN"
+          />
 
         {/* CONTENT */}
         <div className="flex flex-col items-center justify-center h-[80vh] text-center text-white">

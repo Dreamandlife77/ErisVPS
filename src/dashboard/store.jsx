@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import erisLogo from "../assets/erisLogo.png";
 import { storeData } from "../data/storeData";
-
+import Topbar from "./topbar";
 import {
   LayoutDashboard,
   User,
@@ -152,12 +152,11 @@ const Store = () => {
       <div className="flex-1">
 
         {/* TOPBAR (UNCHANGED) */}
-        <div className="flex justify-between items-center p-4 border-b border-gray-800 text-white">
-          <button onClick={() => setSidebarOpen(!sidebarOpen)}>
-            <Menu />
-          </button>
-          <div className="text-gray-400">0.00 wPLN</div>
-        </div>
+        <Topbar
+          sidebarOpen={sidebarOpen}
+          setSidebarOpen={setSidebarOpen}
+          balance="0.00 wPLN"
+        />
 
         {/* STORE CONTENT ONLY */}
         <div className="p-6 text-white">
