@@ -43,7 +43,7 @@ const Register = () => {
     }
 
     try {
-      const res = await axios.post("http://96.62.223.53:5278/api/auth/register", {
+      const res = await axios.post("/api/auth/register", {
         name,
         email,
         password,
@@ -56,6 +56,7 @@ const Register = () => {
       setTimeout(() => {
         navigate("/login");
       }, 2000);
+
 
     } catch (err) {
       console.error("ERROR:", err.response?.data || err.message);
