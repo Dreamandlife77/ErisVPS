@@ -9,7 +9,6 @@ import {
   House,
   Wallet,
   LifeBuoy,
-  Menu,
   Cpu,
   MemoryStick,
   HardDrive,
