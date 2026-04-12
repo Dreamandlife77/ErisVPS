@@ -43,7 +43,7 @@ const Register = () => {
     }
 
     try {
-      const res = await axios.post("https://96.62.223.53:5278/api/auth/register", {
+      const res = await axios.post("http://96.62.223.53:5278/api/auth/register", {
         name,
         email,
         password,

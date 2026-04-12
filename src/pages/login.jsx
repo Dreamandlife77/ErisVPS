@@ -20,7 +20,7 @@ const Login = () => {
     setError(""); // Clear previous errors
 
     try {
-      const res = await axios.post("https://96.62.223.53:5278/api/auth/login", {
+      const res = await axios.post("http://96.62.223.53:5278/api/auth/login", {
         email,
         password,
       });
