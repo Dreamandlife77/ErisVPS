@@ -1,17 +1,8 @@
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
 import {
-  User,
-  UserCheck,
   Loader,
-  LayoutDashboard,
-  CreditCard,
-  House,
-  Book,
-  CircleUser,
 } from "lucide-react";
-import Input from "../components/Input";
-import FloatingShape from "../components/FloatingShape";
+
 import { useAdminStore, useDashboardStore } from "../store/authStore";
 
 const DashboardEmployeeList = () => {

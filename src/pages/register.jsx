@@ -42,52 +42,54 @@ const Register = () => {
       return;
     }
 
-    try {
-      const res = await axios.post("/api/auth/register", {
-        name,
-        email,
-        password,
-      });
+    navigate("/login");
 
-      console.log("SUCCESS:", res.data);
-      setSuccess("Registration successful! Redirecting to login...");
+    // try {
+    //   const res = await axios.post("/api/auth/register", {
+    //     name,
+    //     email,
+    //     password,
+    //   });
+
+    //   console.log("SUCCESS:", res.data);
+    //   setSuccess("Registration successful! Redirecting to login...");
       
-      // Redirect after 2 seconds
-      setTimeout(() => {
-        navigate("/login");
-      }, 2000);
+    //   // Redirect after 2 seconds
+    //   setTimeout(() => {
+    //     navigate("/login");
+    //   }, 2000);
 
 
-    } catch (err) {
-      console.error("ERROR:", err.response?.data || err.message);
+    // } catch (err) {
+    //   console.error("ERROR:", err.response?.data || err.message);
       
-      // Handle different error scenarios
-      if (err.response) {
-        const errorMessage = err.response.data;
+    //   // Handle different error scenarios
+    //   if (err.response) {
+    //     const errorMessage = err.response.data;
         
-        if (typeof errorMessage === 'string') {
-          if (errorMessage.includes("already registered") || errorMessage.includes("User already")) {
-            setError("This email is already registered. Please login instead.");
-          } else if (errorMessage.includes("password")) {
-            setError("Password is too weak. Please use a stronger password.");
-          } else {
-            setError(errorMessage);
-          }
-        } else if (errorMessage.error) {
-          setError(errorMessage.error);
-        } else if (errorMessage.message) {
-          setError(errorMessage.message);
-        } else {
-          setError("Registration failed. Please try again.");
-        }
-      } else if (err.request) {
-        setError("Cannot connect to server. Please check if backend is running.");
-      } else {
-        setError("An unexpected error occurred. Please try again.");
-      }
-    } finally {
-      setIsLoading(false);
-    }
+    //     if (typeof errorMessage === 'string') {
+    //       if (errorMessage.includes("already registered") || errorMessage.includes("User already")) {
+    //         setError("This email is already registered. Please login instead.");
+    //       } else if (errorMessage.includes("password")) {
+    //         setError("Password is too weak. Please use a stronger password.");
+    //       } else {
+    //         setError(errorMessage);
+    //       }
+    //     } else if (errorMessage.error) {
+    //       setError(errorMessage.error);
+    //     } else if (errorMessage.message) {
+    //       setError(errorMessage.message);
+    //     } else {
+    //       setError("Registration failed. Please try again.");
+    //     }
+    //   } else if (err.request) {
+    //     setError("Cannot connect to server. Please check if backend is running.");
+    //   } else {
+    //     setError("An unexpected error occurred. Please try again.");
+    //   }
+    // } finally {
+    //   setIsLoading(false);
+    // }
   };
 
   return (

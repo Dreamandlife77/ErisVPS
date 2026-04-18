@@ -7,7 +7,6 @@ import {
   House,
   Wallet,
   LifeBuoy,
-  Menu,
   Shield,
   Key,
   X,

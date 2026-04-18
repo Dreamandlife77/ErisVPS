@@ -18,54 +18,59 @@ const Login = () => {
     e.preventDefault();
     setIsLoading(true);
     setError(""); // Clear previous errors
-
-    try {
-      const res = await axios.post("/api/auth/login", {
-        email,
-        password,
-      });
-      
-
-      console.log("LOGIN SUCCESS:", res.data);
-      
-      // Save token
-      localStorage.setItem("token", res.data.access_token);
-      
-      // Redirect to account page
+    if (email === "admin@admin.com") {
+      navigate("/admin/dashboard");
+    } else {
       navigate("/account");
-
-    } catch (err) {
-      console.error("LOGIN ERROR:", err.response?.data || err.message);
-      
-      // Handle different error scenarios
-      if (err.response) {
-        // Server responded with error status
-        const errorMessage = err.response.data;
-        
-        // Check for specific error messages
-        if (typeof errorMessage === 'string') {
-          if (errorMessage.includes("Invalid email") || errorMessage.includes("password")) {
-            setError("Invalid email or password. Please try again.");
-          } else if (errorMessage.includes("Email not found") || errorMessage.includes("user not found")) {
-            setError("No account found with this email address.");
-          } else {
-            setError(errorMessage);
-          }
-        } else if (errorMessage.message) {
-          setError(errorMessage.message);
-        } else {
-          setError("Login failed. Please check your credentials.");
-        }
-      } else if (err.request) {
-        // Request was made but no response received
-        setError("Cannot connect to server. Please check if backend is running.");
-      } else {
-        // Something else happened
-        setError("An unexpected error occurred. Please try again.");
-      }
-    } finally {
-      setIsLoading(false);
     }
+    //navigate("/account");
+    // try {
+    //   const res = await axios.post("/api/auth/login", {
+    //     email,
+    //     password,
+    //   });
+      
+
+    //   console.log("LOGIN SUCCESS:", res.data);
+      
+    //   // Save token
+    //   localStorage.setItem("token", res.data.access_token);
+      
+    //   // Redirect to account page
+    //   navigate("/account");
+
+    // } catch (err) {
+    //   console.error("LOGIN ERROR:", err.response?.data || err.message);
+      
+    //   // Handle different error scenarios
+    //   if (err.response) {
+    //     // Server responded with error status
+    //     const errorMessage = err.response.data;
+        
+    //     // Check for specific error messages
+    //     if (typeof errorMessage === 'string') {
+    //       if (errorMessage.includes("Invalid email") || errorMessage.includes("password")) {
+    //         setError("Invalid email or password. Please try again.");
+    //       } else if (errorMessage.includes("Email not found") || errorMessage.includes("user not found")) {
+    //         setError("No account found with this email address.");
+    //       } else {
+    //         setError(errorMessage);
+    //       }
+    //     } else if (errorMessage.message) {
+    //       setError(errorMessage.message);
+    //     } else {
+    //       setError("Login failed. Please check your credentials.");
+    //     }
+    //   } else if (err.request) {
+    //     // Request was made but no response received
+    //     setError("Cannot connect to server. Please check if backend is running.");
+    //   } else {
+    //     // Something else happened
+    //     setError("An unexpected error occurred. Please try again.");
+    //   }
+    // } finally {
+    //   setIsLoading(false);
+    // }
   };
 
   return (

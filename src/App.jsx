@@ -8,6 +8,15 @@ import {
 
 import MainLayout from "./layouts/mainlayout.jsx";
 import DashboardLayout from "./layouts/dashboardlayout.jsx";
+import AdminDashboard from "./admin/dashboard.jsx";
+import UsersPage from "./admin/users.jsx";
+import VpsServices from "./admin/vps-services.jsx";
+import Orders from "./admin/orders.jsx";
+import Billing from "./admin/billing.jsx";
+import Supporttickets from "./admin/supporttickets.jsx";
+
+
+
 
 import Home from "./pages/home.jsx";
 import Login from "./pages/login.jsx";
@@ -118,6 +127,14 @@ function App() {
           <Route path="/documentation" element={<Documentation />} />
           <Route path="/discord" element={<Discord />} />
         </Route>
+
+        {/* 🛠 ADMIN PANEL */}
+        <Route path="/admin/dashboard" element={<AdminDashboard />} />  
+        <Route path="/admin/users" element={<UsersPage />} />
+        <Route path="/admin/vps-services" element={<VpsServices />} />
+        <Route path="/admin/orders" element={<Orders />} />
+        <Route path="/admin/billing" element={<Billing />} />
+        <Route path="/admin/supporttickets" element={<Supporttickets />} />
 
         {/* 🔐 AUTH / SYSTEM */}
         <Route path="/dashboard" element={<Dashboard />} />
